@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SACRIVICS — No Sacrifice No Victory | Launch Storefront Preview</title>
+  <!-- Google Fonts: Oswald (Condensed Headlines) & Inter (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#141414',
+            graphite: '#1C1C1C',
+            steel: '#71717A',
+            silver: '#A1A1AA',
+            bone: '#F3EFE6',
+            crimson: '#DC2626',
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          letterSpacing: {
+            widest2: '0.22em',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base styling & custom subtle nocturnal effects */
+    html, body {
+      background-color: #0A0A0A;
+      color: #F3EFE6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+    }
+
+    /* Atmospheric red light leak for hero */
+    .hero-light-leak {
+      background:
+        radial-gradient(65% 55% at 78% 40%, rgba(220, 38, 38, 0.22) 0%, rgba(220, 38, 38, 0.06) 35%, rgba(10, 10, 10, 0) 72%),
+        radial-gradient(45% 45% at 15% 80%, rgba(255, 255, 255, 0.04) 0%, rgba(10, 10, 10, 0) 70%),
+        linear-gradient(180deg, rgba(10, 10, 10, 0.45) 0%, rgba(10, 10, 10, 0.85) 75%, #0A0A0A 100%);
+    }
+
+    /* Subtle film grain overlay */
+    .grain-overlay {
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Page transition animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0A0A; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
+  </style>
+</head>
+<body class="bg-obsidian text-bone min-h-screen flex flex-col selection:bg-crimson selection:text-white">
+
+  <!-- Announcement Bar -->
+  <div class="bg-charcoal border-b border-white/10 text-center py-2 px-4 text-[11px] tracking-[0.2em] uppercase text-silver">
+    <span class="text-crimson font-semibold">DROP 01</span> &nbsp;•&nbsp; NO SACRIFICE NO VICTORY &nbsp;•&nbsp; <span class="hidden sm:inline">LAUNCH PREVIEW • EST. 2026</span>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo Button -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none" aria-label="SACRIVICS Home">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center">
+          <!-- Custom Inline SVG Wolf Head forming abstract S & V -->
+          <svg viewBox="0 0 100 100" class="w-full h-full transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Outer Angular Ears & V Jaw -->
+            <path d="M22 10 L36 32 L50 20 L64 32 L78 10 L82 44 L92 54 L76 62 L50 92 L24 62 L8 54 L18 44 Z" fill="#0A0A0A" stroke="#F3EFE6" stroke-width="3.5" stroke-linejoin="miter"/>
+            <!-- Abstract S & Inner Brow Lines -->
+            <path d="M36 36 L18 52 L38 58 L26 68" stroke="#F3EFE6" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M64 36 L82 52 L62 58 L74 68" stroke="#F3EFE6" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <!-- Central Nose Ridge -->
+            <path d="M50 28 L50 56" stroke="#F3EFE6" stroke-width="2.8" stroke-linecap="square"/>
+            <!-- V Chin Accent -->
+            <path d="M38 66 L50 82 L62 66" stroke="#F3EFE6" stroke-width="3.5" stroke-linejoin="miter"/>
+            <!-- Sharp Crimson Eyes -->
+            <polygon points="31,45 45,50 38,53" fill="#DC2626"/>
+            <polygon points="69,45 55,50 62,53" fill="#DC2626"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="font-display text-xl sm:text-2xl font-bold tracking-[0.16em] text-bone leading-none">SACRIVICS</div>
+          <div class="text-[9px] tracking-[0.28em] text-steel uppercase mt-1 hidden sm:block">EST. 2026</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link font-display uppercase tracking-[0.2em] text-sm py-2 transition-colors text-bone border-b-2 border-crimson">Home</button>
+        <button data-nav="shop" onclick="navigateTo('shop')" class="nav-link font-display uppercase tracking-[0.2em] text-sm py-2 transition-colors text-silver hover:text-bone border-b-2 border-transparent">Shop</button>
+        <button data-nav="story" onclick="navigateTo('story')" class="nav-link font-display uppercase tracking-[0.2em] text-sm py-2 transition-colors text-silver hover:text-bone border-b-2 border-transparent">Our Story</button>
+        <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link font-display uppercase tracking-[0.2em] text-sm py-2 transition-colors text-silver hover:text-bone border-b-2 border-transparent">Contact</button>
+      </nav>
+
+      <!-- Right Controls: Cart + Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openCart()" class="relative p-2.5 rounded-lg bg-charcoal hover:bg-graphite border border-white/10 transition-colors flex items-center gap-2" aria-label="Open Shopping Cart">
+          <svg class="w-5 h-5 text-bone" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline font-display text-xs tracking-[0.18em] uppercase text-bone">Bag</span>
+          <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-crimson text-white text-[10px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1 hidden">0</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg bg-charcoal border border-white/10 text-bone" aria-label="Toggle Menu">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-white/10 px-4 py-4 space-y-1">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-bone bg-white/5">Home</button>
+      <button data-nav="shop" onclick="navigateTo('shop'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-silver hover:text-bone hover:bg-white/5">Shop (5 Pieces)</button>
+      <button data-nav="story" onclick="navigateTo('story'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-silver hover:text-bone hover:bg-white/5">Our Story</button>
+      <button data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-silver hover:text-bone hover:bg-white/5">Contact</button>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="app-content" class="flex-1">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view page-enter">
+      <!-- Nocturnal Campaign Hero -->
+      <div class="relative min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden grain-overlay border-b border-white/10">
+        <!-- Atmospheric Background Layers -->
+        <div class="absolute inset-0 hero-light-leak"></div>
+        <!-- Giant Subtle Wolf Watermark -->
+        <svg viewBox="0 0 100 100" class="absolute right-[-12%] sm:right-[4%] top-1/2 -translate-y-1/2 w-[360px] sm:w-[520px] lg:w-[620px] opacity-[0.06] pointer-events-none select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 10 L36 32 L50 20 L64 32 L78 10 L82 44 L92 54 L76 62 L50 92 L24 62 L8 54 L18 44 Z" stroke="#F3EFE6" stroke-width="1.5"/>
+          <polygon points="31,45 45,50 38,53" fill="#DC2626"/>
+          <polygon points="69,45 55,50 62,53" fill="#DC2626"/>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-3 mb-6">
+              <span class="w-8 h-[2px] bg-crimson"></span>
+              <span class="text-xs sm:text-sm tracking-[0.28em] uppercase text-silver font-medium">NO SACRIFICE NO VICTORY</span>
+            </div>
+
+            <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.95] text-bone">
+              THE QUIET <span class="text-transparent bg-clip-text bg-gradient-to-r from-bone via-bone to-steel">WORK</span>
+            </h1>
+
+            <p class="mt-6 text-lg sm:text-xl text-silver font-light max-w-xl leading-relaxed">
+              Grit, movement, shadow, and controlled light. Athletic streetwear built for the hours nobody sees.
+            </p>
+
+            <div class="mt-10 flex flex-wrap items-center gap-4">
+              <button onclick="navigateTo('shop')" class="px-8 py-4 rounded-md bg-bone text-obsidian font-display text-sm sm:text-base font-bold uppercase tracking-[0.2em] hover:bg-crimson hover:text-white transition-all duration-300 shadow-lg shadow-crimson/10">
+                Shop The Drop
+              </button>
+              <button onclick="navigateTo('story')" class="px-8 py-4 rounded-md bg-transparent border border-white/25 text-bone font-display text-sm sm:text-base uppercase tracking-[0.2em] hover:border-bone hover:bg-white/5 transition-all duration-300">
+                Our Story
+              </button>
+            </div>
+
+            <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-3 gap-6 max-w-lg">
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-bone">05</div>
+                <div class="text-[10px] sm:text-xs tracking-[0.2em] uppercase text-steel mt-1">Launch Pieces</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-bone">2026</div>
+                <div class="text-[10px] sm:text-xs tracking-[0.2em] uppercase text-steel mt-1">First Edition</div>
+              </div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-crimson">LTD</div>
+                <div class="text-[10px] sm:text-xs tracking-[0.2em] uppercase text-steel mt-1">Drop 01 Run</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Hero Product Spotlight: 01 / DREAM CHASER -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center bg-charcoal border border-white/10 rounded-2xl overflow-hidden">
+          <!-- Stylized Garment Visual -->
+          <div class="lg:col-span-6 relative bg-gradient-to-br from-[#171717] via-[#0F0F0F] to-obsidian p-8 sm:p-12 flex items-center justify-center min-h-[380px] sm:min-h-[480px] border-b lg:border-b-0 lg:border-r border-white/10">
+            <span class="absolute top-5 left-5 text-[10px] tracking-[0.24em] uppercase px-3 py-1 rounded bg-crimson/20 text-crimson border border-crimson/30 font-semibold">
+              01 / Hero Product
+            </span>
+            <span class="absolute bottom-5 right-5 text-[10px] tracking-[0.2em] uppercase text-steel">
+              Concept Mockup Preview
+            </span>
+            <!-- Stylized Joggers SVG -->
+            <div class="w-full max-w-[280px] sm:max-w-[320px] drop-shadow-2xl">
+              <svg viewBox="0 0 260 320" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Waistband -->
+                <rect x="68" y="18" width="124" height="22" rx="6" fill="#1E1E1E" stroke="#3F3F46" stroke-width="2"/>
+                <!-- Drawstrings -->
+                <path d="M122 30 C118 52 114 68 120 82" stroke="#A1A1AA" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M138 30 C142 52 146 68 140 82" stroke="#A1A1AA" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Jogger Legs Silhouette -->
+                <path d="M68 40 L192 40 L214 282 L158 282 L130 132 L102 282 L46 282 Z" fill="#141414" stroke="#3F3F46" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Ankle Cuffs -->
+                <rect x="46" y="280" width="56" height="16" rx="4" fill="#1E1E1E" stroke="#3F3F46" stroke-width="2"/>
+                <rect x="158" y="280" width="56" height="16" rx="4" fill="#1E1E1E" stroke="#3F3F46" stroke-width="2"/>
+                <!-- Subtle Washed Texture Diagonal Claw Marks -->
+                <path d="M74 96 L108 118" stroke="#F3EFE6" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+                <path d="M70 108 L102 128" stroke="#F3EFE6" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <path d="M68 120 L95 137" stroke="#F3EFE6" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+                <path d="M186 96 L152 118" stroke="#F3EFE6" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+                <path d="M190 108 L158 128" stroke="#F3EFE6" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <path d="M192 120 L165 137" stroke="#F3EFE6" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <!-- Right Leg Vertical Text Hint -->
+                <text x="184" y="180" fill="#F3EFE6" font-family="Oswald, sans-serif" font-size="13" letter-spacing="3" transform="rotate(90 184 180)" text-anchor="middle" opacity="0.85">DREAM CHASER</text>
+                <!-- Left Leg Small Wolf Icon + Motto -->
+                <g transform="translate(65, 178) scale(0.32)">
+                  <path d="M22 10 L36 32 L50 20 L64 32 L78 10 L82 44 L92 54 L76 62 L50 92 L24 62 L8 54 L18 44 Z" fill="none" stroke="#F3EFE6" stroke-width="4"/>
+                  <polygon points="31,45 45,50 38,53" fill="#DC2626"/>
+                  <polygon points="69,45 55,50 62,53" fill="#DC2626"/>
+                </g>
+                <text x="81" y="224" fill="#A1A1AA" font-family="Oswald, sans-serif" font-size="7.5" letter-spacing="2" text-anchor="middle">SACRIVICS</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Product Info -->
+          <div class="lg:col-span-6 p-8 sm:p-12 lg:pr-14">
+            <div class="text-xs tracking-[0.26em] uppercase text-crimson font-semibold mb-3">Drop 01 Spotlight</div>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-bone">DREAM CHASER</h2>
+            <div class="mt-2 font-display text-2xl text-silver">$95.00 USD</div>
+            <p class="mt-5 text-silver leading-relaxed">
+              Washed-black heavyweight fleece joggers engineered for both late-night sessions and street movement. Finished with angular claw graphics, the signature SACRIVICS wolf mark, and vertical Dream Chaser typography.
+            </p>
+            <ul class="mt-6 space-y-2 text-sm text-steel">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> 420 GSM washed-black cotton fleece</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> Relaxed athletic taper with elastic cuffs</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> Signature red-eyed wolf emblem &amp; motto print</li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button onclick="openProductModal('dream-chaser')" class="px-7 py-3.5 rounded-md bg-bone text-obsidian font-display text-sm font-bold uppercase tracking-[0.2em] hover:bg-crimson hover:text-white transition-colors">
+                Select Size &amp; Buy
+              </button>
+              <button onclick="navigateTo('shop')" class="px-7 py-3.5 rounded-md border border-white/20 text-bone font-display text-sm uppercase tracking-[0.2em] hover:border-bone transition-colors">
+                View All 5 Pieces
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Pillar Editorial Strip -->
+      <div class="border-y border-white/10 bg-charcoal/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div class="border-l-2 border-crimson pl-6">
+            <div class="text-xs tracking-[0.26em] text-steel uppercase mb-2">01 / Foundation</div>
+            <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-bone">Discipline</h3>
+            <p class="mt-3 text-sm text-silver leading-relaxed">Showing up when motivation fades. Every garment reflects structured lines, durable weight, and zero distractions.</p>
+          </div>
+          <div class="border-l-2 border-white/20 pl-6">
+            <div class="text-xs tracking-[0.26em] text-steel uppercase mb-2">02 / Brotherhood</div>
+            <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-bone">Loyalty</h3>
+            <p class="mt-3 text-sm text-silver leading-relaxed">Inspired by Ghost and the pack mentality. Built for those who stay grounded to their roots across every mile.</p>
+          </div>
+          <div class="border-l-2 border-white/20 pl-6">
+            <div class="text-xs tracking-[0.26em] text-steel uppercase mb-2">03 / Code</div>
+            <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-bone">Sacrifice</h3>
+            <p class="mt-3 text-sm text-silver leading-relaxed">No sacrifice, no victory. Comfort is traded for progress—quietly, consistently, after dark.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waitlist Capture Bar -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div class="text-xs tracking-[0.28em] uppercase text-crimson font-semibold mb-3">First Access</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-bone">Join The Drop List</h2>
+        <p class="mt-3 text-sm sm:text-base text-silver max-w-lg mx-auto">Get notified when final samples land and Drop 01 opens for official orders.</p>
+        <form id="waitlist-form" onsubmit="handleWaitlist(event)" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" required placeholder="Enter your email" class="flex-1 px-4 py-3.5 rounded-md bg-charcoal border border-white/15 text-bone placeholder-steel focus:outline-none focus:border-crimson text-sm" />
+          <button type="submit" class="px-6 py-3.5 rounded-md bg-crimson text-white font-display text-sm font-bold uppercase tracking-[0.2em] hover:bg-red-700 transition-colors">
+            Notify Me
+          </button>
+        </form>
+        <p id="waitlist-msg" class="mt-4 text-xs tracking-wider text-emerald-400 hidden">You're on the list. Watch your inbox for Drop 01.</p>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: SHOP ==================== -->
+    <section id="page-shop" class="page-view hidden page-enter">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 border-b border-white/10 gap-4">
+          <div>
+            <div class="text-xs tracking-[0.28em] uppercase text-crimson font-semibold mb-2">Five Products. One Story.</div>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-bone">The Launch Collection</h1>
+          </div>
+          <p class="text-sm text-silver max-w-md">
+            Centered on the Dream Chaser and Ghost Cut identity. Click any garment to choose sizes, color variants, and add to bag.
+          </p>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div id="product-grid" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: OUR STORY ==================== -->
+    <section id="page-story" class="page-view hidden page-enter">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="text-center max-w-3xl mx-auto">
+          <div class="text-xs tracking-[0.3em] uppercase text-crimson font-semibold mb-4">Origin &amp; Ethos</div>
+          <h1 class="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-bone leading-[1.02]">
+            ASUNCIÓN &rarr; BUENOS AIRES &rarr; WASHINGTON, D.C.
+          </h1>
+          <p class="mt-6 text-silver text-base sm:text-lg leading-relaxed">
+            SACRIVICS was born across borders, late nights, and relentless discipline. It stands for the quiet hours spent chasing something larger than comfort—guided by loyalty, grit, and the refusal to quit.
+          </p>
+        </div>
+
+        <!-- Timeline Cards -->
+        <div class="mt-16 space-y-6">
+          <div class="bg-charcoal border border-white/10 rounded-xl p-7 sm:p-10 relative overflow-hidden">
+            <div class="w-1 h-full bg-crimson absolute left-0 top-0"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="font-display text-2xl font-bold uppercase tracking-wider text-bone">01 / Asunción</span>
+              <span class="text-xs tracking-[0.22em] uppercase text-steel">The Roots</span>
+            </div>
+            <p class="text-silver leading-relaxed text-sm sm:text-base">
+              Where the hunger started. Carrying loyalty and resilience as permanent standards—never forgetting who stood beside you before the lights turned on.
+            </p>
+          </div>
+
+          <div class="bg-charcoal border border-white/10 rounded-xl p-7 sm:p-10 relative overflow-hidden">
+            <div class="w-1 h-full bg-white/30 absolute left-0 top-0"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="font-display text-2xl font-bold uppercase tracking-wider text-bone">02 / Buenos Aires</span>
+              <span class="text-xs tracking-[0.22em] uppercase text-steel">The Refinement</span>
+            </div>
+            <p class="text-silver leading-relaxed text-sm sm:text-base">
+              Street rhythm meets nocturnal discipline. Shapping an aesthetic that balances raw athletic function with sharp, understated urban luxury.
+            </p>
+          </div>
+
+          <div class="bg-charcoal border border-white/10 rounded-xl p-7 sm:p-10 relative overflow-hidden">
+            <div class="w-1 h-full bg-crimson absolute left-0 top-0"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="font-display text-2xl font-bold uppercase tracking-wider text-bone">03 / Washington, D.C.</span>
+              <span class="text-xs tracking-[0.22em] uppercase text-steel">The Launch — Est. 2026</span>
+            </div>
+            <p class="text-silver leading-relaxed text-sm sm:text-base">
+              Turning vision into uniform. SACRIVICS launches Drop 01 with five intentional pieces designed to outlast trends and speak to every Dream Chaser.
+            </p>
+          </div>
+        </div>
+
+        <!-- Ghost Emblem Highlight -->
+        <div class="mt-16 bg-gradient-to-br from-charcoal to-obsidian border border-white/10 rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+          <div class="w-24 h-24 shrink-0">
+            <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 10 L36 32 L50 20 L64 32 L78 10 L82 44 L92 54 L76 62 L50 92 L24 62 L8 54 L18 44 Z" fill="#0A0A0A" stroke="#F3EFE6" stroke-width="3.2"/>
+              <path d="M36 36 L18 52 L38 58 L26 68" stroke="#F3EFE6" stroke-width="3"/>
+              <path d="M64 36 L82 52 L62 58 L74 68" stroke="#F3EFE6" stroke-width="3"/>
+              <polygon points="31,45 45,50 38,53" fill="#DC2626"/>
+              <polygon points="69,45 55,50 62,53" fill="#DC2626"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs tracking-[0.26em] uppercase text-crimson font-semibold mb-2">The Mark</div>
+            <h2 class="font-display text-3xl font-bold uppercase text-bone tracking-wide">Ghost — Loyalty &amp; Sacrifice</h2>
+            <p class="mt-3 text-silver text-sm sm:text-base leading-relaxed">
+              The angular wolf head encodes both the <strong class="text-bone">S</strong> (Sacrifice) and the <strong class="text-bone">V</strong> (Victory). Its crimson eyes represent focus in the dark—seeing the goal clearly before anyone else wakes up.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT ==================== -->
+    <section id="page-contact" class="page-view hidden page-enter">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <div class="text-xs tracking-[0.28em] uppercase text-crimson font-semibold mb-3">Direct Line</div>
+              <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-bone">Contact</h1>
+              <p class="mt-4 text-silver text-sm sm:text-base leading-relaxed">
+                Questions about sizing, Drop 01 availability, collaborations, or wholesale inquiries? Reach out directly.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-4 border-t border-white/10">
+              <div>
+                <div class="text-[11px] tracking-[0.24em] uppercase text-steel">Email</div>
+                <a href="mailto:hello@sacrivics.com" class="font-display text-xl tracking-wide text-bone hover:text-crimson transition-colors">hello@sacrivics.com</a>
+              </div>
+              <div>
+                <div class="text-[11px] tracking-[0.24em] uppercase text-steel">Social</div>
+                <div class="mt-1 flex gap-4 text-sm text-silver">
+                  <span class="hover:text-bone cursor-pointer">Instagram (@sacrivics)</span>
+                  <span class="hover:text-bone cursor-pointer">TikTok (@sacrivics)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-charcoal border border-white/10 rounded-xl p-5 space-y-2 text-xs text-silver">
+              <div class="font-display text-sm uppercase tracking-widest text-bone">Shipping &amp; Returns</div>
+              <p>Orders process within 2–4 business days after official drop release. 14-day unworn exchange policy on all Drop 01 garments.</p>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7 bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-10">
+            <h2 class="font-display text-2xl font-bold uppercase tracking-wider text-bone mb-6">Send An Inquiry</h2>
+            <form id="contact-form" onsubmit="handleContact(event)" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs tracking-[0.18em] uppercase text-steel mb-2">Name</label>
+                  <input type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-md bg-obsidian border border-white/15 text-bone placeholder-steel focus:outline-none focus:border-crimson text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs tracking-[0.18em] uppercase text-steel mb-2">Email</label>
+                  <input type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-md bg-obsidian border border-white/15 text-bone placeholder-steel focus:outline-none focus:border-crimson text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs tracking-[0.18em] uppercase text-steel mb-2">Subject</label>
+                <select class="w-full px-4 py-3 rounded-md bg-obsidian border border-white/15 text-bone focus:outline-none focus:border-crimson text-sm">
+                  <option>Drop 01 Product Question</option>
+                  <option>Order Support</option>
+                  <option>Collaboration / Press</option>
+                  <option>Other Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs tracking-[0.18em] uppercase text-steel mb-2">Message</label>
+                <textarea rows="4" required placeholder="How can we help?" class="w-full px-4 py-3 rounded-md bg-obsidian border border-white/15 text-bone placeholder-steel focus:outline-none focus:border-crimson text-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full py-4 rounded-md bg-bone text-obsidian font-display text-sm font-bold uppercase tracking-[0.2em] hover:bg-crimson hover:text-white transition-colors">
+                Send Message
+              </button>
+            </form>
+            <div id="contact-success" class="hidden mt-5 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+              Message received. We will respond within 24–48 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-charcoal border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 100 100" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 10 L36 32 L50 20 L64 32 L78 10 L82 44 L92 54 L76 62 L50 92 L24 62 L8 54 L18 44 Z" stroke="#F3EFE6" stroke-width="3.5"/>
+          <polygon points="31,45 45,50 38,53" fill="#DC2626"/>
+          <polygon points="69,45 55,50 62,53" fill="#DC2626"/>
+        </svg>
+        <div>
+          <div class="font-display text-lg font-bold tracking-[0.18em] text-bone leading-none">SACRIVICS</div>
+          <div class="text-[10px] tracking-[0.24em] text-steel uppercase mt-1">No Sacrifice No Victory</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-xs tracking-[0.2em] uppercase text-silver font-display">
+        <button onclick="navigateTo('home')" class="hover:text-bone transition-colors">Home</button>
+        <button onclick="navigateTo('shop')" class="hover:text-bone transition-colors">Shop</button>
+        <button onclick="navigateTo('story')" class="hover:text-bone transition-colors">Our Story</button>
+        <button onclick="navigateTo('contact')" class="hover:text-bone transition-colors">Contact</button>
+      </div>
+
+      <div class="text-center md:text-right text-[11px] text-steel tracking-wider">
+        Launch Preview &bull; Built for SACRIVICS (Domain connection pending)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-charcoal border border-white/15 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-obsidian/80 border border-white/15 text-bone flex items-center justify-center hover:border-crimson hover:text-crimson transition-colors" aria-label="Close modal">
+        &times;
+      </button>
+      <div id="modal-body" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHOPPING CART DRAWER ==================== -->
+  <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-xl font-bold uppercase tracking-[0.18em] text-bone">Your Bag</h2>
+        <div id="cart-count-label" class="text-[11px] tracking-[0.2em] uppercase text-steel">0 items</div>
+      </div>
+      <button onclick="closeCart()" class="w-9 h-9 rounded-lg bg-obsidian border border-white/10 text-bone hover:text-crimson text-xl flex items-center justify-center" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="p-6 border-t border-white/10 bg-obsidian/60 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="uppercase tracking-[0.2em] text-steel font-display">Subtotal</span>
+        <span id="cart-subtotal" class="font-display text-2xl font-bold text-bone">$0.00</span>
+      </div>
+      <button onclick="handleCheckout()" id="checkout-btn" class="w-full py-4 rounded-md bg-bone text-obsidian font-display text-sm font-bold uppercase tracking-[0.2em] hover:bg-crimson hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        Demo Checkout
+      </button>
+      <div id="checkout-confirmation" class="hidden p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs text-center">
+        Demo order confirmed! Payment processing activates once domain &amp; store go live.
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-lg bg-bone text-obsidian font-display text-xs font-bold uppercase tracking-[0.2em] shadow-xl hidden">
+    Added to bag
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // ---------- Product Catalog ----------
+    const PRODUCTS = [
+      {
+        id: 'dream-chaser',
+        code: '01 / HERO PRODUCT',
+        name: 'DREAM CHASER',
+        subtitle: 'Washed-black joggers',
+        price: 95,
+        description: 'Washed-black heavyweight fleece joggers with angular claw graphics, signature red-eyed wolf emblem, and vertical Dream Chaser lettering.',
+        colors: ['Washed Black'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        details: ['420 GSM washed-black cotton fleece', 'Tapered athletic fit with elastic cuffs', 'Screen-printed claw & wolf detailing'],
+        svgType: 'joggers'
+      },
+      {
+        id: 'ghost-cut-hoodie',
+        code: '02 / PROPOSED CONCEPT',
+        name: 'GHOST CUT HOODIE',
+        subtitle: 'Heavyweight dark hoodie',
+        price: 110,
+        description: 'Drop-shoulder heavyweight dark hoodie featuring a minimal chest wolf signature and oversized nocturnal back graphic.',
+        colors: ['Obsidian Black', 'Charcoal'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        details: ['460 GSM brushed French terry', 'Double-lined structured hood', 'Small wolf crest + statement back print'],
+        svgType: 'hoodie'
+      },
+      {
+        id: 'victory-tee',
+        code: '03 / PROPOSED CONCEPT',
+        name: 'VICTORY TEE',
+        subtitle: 'Oversized essential tee',
+        price: 52,
+        description: 'Boxy oversized training-to-street tee with minimal SACRIVICS wordmark and "No Sacrifice No Victory" motto.',
+        colors: ['Obsidian Black', 'Bone'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        details: ['260 GSM combed heavyweight cotton', 'Dropped shoulder boxy silhouette', 'High-density tonal chest print'],
+        svgType: 'tee'
+      },
+      {
+        id: 'sacrifice-short',
+        code: '04 / PROPOSED CONCEPT',
+        name: 'SACRIFICE SHORT',
+        subtitle: 'Performance training short',
+        price: 64,
+        description: 'Lightweight athletic short built for high-output sessions with understated tonal branding and zippered pocket storage.',
+        colors: ['Obsidian Black'],
+        sizes: ['S', 'M', 'L', 'XL'],
+        details: ['7-inch tailored athletic inseam', '4-way stretch breathable weave', 'Tonal wolf hem mark'],
+        svgType: 'short'
+      },
+      {
+        id: 'ghost-cap',
+        code: '05 / PROPOSED CONCEPT',
+        name: 'GHOST CAP',
+        subtitle: 'Everyday structured cap',
+        price: 38,
+        description: 'Low-profile black everyday cap topped with a crisp embroidered white-and-crimson SACRIVICS wolf icon.',
+        colors: ['Obsidian Black'],
+        sizes: ['OS'],
+        details: ['Unstructured 6-panel washed twill', '3D embroidered wolf emblem', 'Adjustable matte metal clasp'],
+        svgType: 'cap'
+      }
+    ];
+
+    // ---------- Stylized Apparel Vector Generator ----------
+    function getGarmentSVG(type, colorVariant = 'Obsidian Black') {
+      const isBone = colorVariant === 'Bone';
+      const fill = isBone ? '#EAE4D8' : '#161616';
+      const stroke = isBone ? '#B8B0A0' : '#3F3F46';
+      const ink = isBone ? '#141414' : '#F3EFE6';
+
+      if (type === 'joggers') {
+        return `<svg viewBox="0 0 240 280" class="w-44 h-auto mx-auto" fill="none">
+          <rect x="64" y="18" width="112" height="18" rx="5" fill="#1E1E1E" stroke="${stroke}" stroke-width="2"/>
+          <path d="M64 36 L176 36 L196 248 L146 248 L120 116 L94 248 L44 248 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <rect x="44" y="246" width="50" height="14" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="1.8"/>
+          <rect x="146" y="246" width="50" height="14" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="1.8"/>
+          <path d="M70 86 L98 104 M66 98 L92 114" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M170 86 L142 104 M174 98 L148 114" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="168" y="165" fill="${ink}" font-family="Oswald" font-size="11" letter-spacing="2.5" transform="rotate(90 168 165)" text-anchor="middle">DREAM CHASER</text>
+          <circle cx="80" cy="172" r="2.2" fill="#DC2626"/>
+        </svg>`;
+      }
+      if (type === 'hoodie') {
+        return `<svg viewBox="0 0 240 260" class="w-48 h-auto mx-auto" fill="none">
+          <path d="M84 44 C84 18 156 18 156 44 L196 66 L218 158 L184 166 L172 102 L172 224 L68 224 L68 102 L56 166 L22 158 L44 66 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M90 44 C105 64 135 64 150 44" stroke="${stroke}" stroke-width="2"/>
+          <rect x="88" y="156" width="64" height="34" rx="4" stroke="${stroke}" stroke-width="1.8" opacity="0.7"/>
+          <g transform="translate(132, 82) scale(0.2)">
+            <path d="M22 10 L36 32 L50 20 L64 32 L78 10 L82 44 L92 54 L76 62 L50 92 L24 62 L8 54 L18 44 Z" stroke="${ink}" stroke-width="5"/>
+            <polygon points="31,45 45,50 38,53" fill="#DC2626"/>
+            <polygon points="69,45 55,50 62,53" fill="#DC2626"/>
+          </g>
+        </svg>`;
+      }
+      if (type === 'tee') {
+        return `<svg viewBox="0 0 240 240" class="w-48 h-auto mx-auto" fill="none">
+          <path d="M78 36 L162 36 L212 72 L188 110 L166 96 L166 208 L74 208 L74 96 L52 110 L28 72 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M94 36 C106 54 134 54 146 36" stroke="${stroke}" stroke-width="2.2"/>
+          <text x="120" y="106" fill="${ink}" font-family="Oswald" font-size="13" letter-spacing="4" text-anchor="middle">SACRIVICS</text>
+          <text x="120" y="122" fill="${isBone ? '#71717A' : '#A1A1AA'}" font-family="Inter" font-size="5.5" letter-spacing="2" text-anchor="middle">NO SACRIFICE NO VICTORY</text>
+          <line x1="108" y1="130" x2="132" y2="130" stroke="#DC2626" stroke-width="2"/>
+        </svg>`;
+      }
+      if (type === 'short') {
+        return `<svg viewBox="0 0 240 220" class="w-48 h-auto mx-auto" fill="none">
+          <rect x="60" y="42" width="120" height="20" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="2"/>
+          <path d="M60 62 L180 62 L194 176 L132 176 L120 124 L108 176 L46 176 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M116 54 L112 78 M124 54 L128 78" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"/>
+          <line x1="158" y1="158" x2="176" y2="158" stroke="#DC2626" stroke-width="2.5"/>
+          <text x="166" y="150" fill="${ink}" font-family="Oswald" font-size="8" letter-spacing="1.8" text-anchor="middle">SV</text>
+        </svg>`;
+      }
+      // Cap
+      return `<svg viewBox="0 0 240 200" class="w-48 h-auto mx-auto" fill="none">
+        <path d="M52 126 C52 72 188 72 188 126 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+        <path d="M52 126 C52 140 128 144 198 134 C208 132 214 146 190 150 C140 158 76 150 52 132 Z" fill="#1A1A1A" stroke="${stroke}" stroke-width="2"/>
+        <g transform="translate(106, 86) scale(0.28)">
+          <path d="M22 10 L36 32 L50 20 L64 32 L78 10 L82 44 L92 54 L76 62 L50 92 L24 62 L8 54 L18 44 Z" stroke="${ink}" stroke-width="4.5"/>
+          <polygon points="31,45 45,50 38,53" fill="#DC2626"/>
+          <polygon points="69,45 55,50 62,53" fill="#DC2626"/>
+        </g>
+      </svg>`;
+    }
+
+    // ---------- State ----------
+    let cart = [];
+    let activeProduct = null;
+    let selectedSize = 'L';
+    let selectedColor = '';
+    let selectedQty = 1;
+
+    // ---------- Navigation ----------
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('page-enter');
+        void target.offsetWidth; // trigger reflow for animation
+        target.classList.add('page-enter');
+      }
+
+      // Desktop nav active styles
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('text-bone', 'border-crimson');
+          btn.classList.remove('text-silver', 'border-transparent');
+        } else {
+          btn.classList.remove('text-bone', 'border-crimson');
+          btn.classList.add('text-silver', 'border-transparent');
+        }
+      });
+
+      // Mobile nav active styles
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('text-bone', 'bg-white/5');
+          btn.classList.remove('text-silver');
+        } else {
+          btn.classList.remove('text-bone', 'bg-white/5');
+          btn.classList.add('text-silver');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    // ---------- Render Product Grid ----------
+    function renderProductGrid() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article onclick="openProductModal('${p.id}')" class="group cursor-pointer bg-charcoal border border-white/10 rounded-xl overflow-hidden hover:border-white/30 transition-all duration-300 flex flex-col">
+          <div class="relative bg-gradient-to-b from-[#181818] to-obsidian p-8 h-72 flex items-center justify-center border-b border-white/5 overflow-hidden">
+            <span class="absolute top-4 left-4 text-[9px] tracking-[0.22em] uppercase px-2.5 py-1 rounded ${p.id === 'dream-chaser' ? 'bg-crimson/20 text-crimson border border-crimson/30' : 'bg-white/5 text-silver border border-white/10'} font-semibold">
+              ${p.code}
+            </span>
+            <div class="transition-transform duration-500 group-hover:scale-105">
+              ${getGarmentSVG(p.svgType, p.colors[0])}
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-bone group-hover:text-crimson transition-colors">${p.name}</h3>
+                <span class="font-display text-lg text-bone">$${p.price}</span>
+              </div>
+              <p class="text-xs uppercase tracking-[0.18em] text-steel mt-1">${p.subtitle}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs uppercase tracking-[0.2em] font-display">
+              <span class="text-silver">${p.colors.length > 1 ? p.colors.join(' / ') : p.colors[0]}</span>
+              <span class="text-bone group-hover:translate-x-1 transition-transform">Quick View &rarr;</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------- Product Detail Modal ----------
+    function openProductModal(id) {
+      activeProduct = PRODUCTS.find(p => p.id === id);
+      if (!activeProduct) return;
+      selectedSize = activeProduct.sizes.includes('L') ? 'L' : activeProduct.sizes[0];
+      selectedColor = activeProduct.colors[0];
+      selectedQty = 1;
+      renderModalContent();
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderModalContent() {
+      const p = activeProduct;
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `
+        <div class="bg-gradient-to-br from-[#191919] to-obsidian p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10 min-h-[280px]">
+          ${getGarmentSVG(p.svgType, selectedColor)}
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="text-[10px] tracking-[0.24em] uppercase text-crimson font-semibold">${p.code}</div>
+            <h2 class="font-display text-3xl font-bold uppercase tracking-wide text-bone mt-1">${p.name}</h2>
+            <div class="font-display text-xl text-silver mt-1">$${p.price}.00 USD</div>
+            <p class="text-sm text-silver mt-3 leading-relaxed">${p.description}</p>
+
+            <!-- Color Selector -->
+            <div class="mt-5">
+              <div class="text-[10px] tracking-[0.22em] uppercase text-steel mb-2">Color: <span class="text-bone">${selectedColor}</span></div>
+              <div class="flex flex-wrap gap-2">
+                ${p.colors.map(c => `
+                  <button onclick="selectedColor='${c}'; renderModalContent();" class="px-3 py-1.5 rounded text-xs uppercase tracking-wider border transition-colors ${selectedColor === c ? 'border-crimson bg-crimson/15 text-bone' : 'border-white/15 text-silver hover:border-white/40'}">
+                    ${c}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="mt-5">
+              <div class="text-[10px] tracking-[0.22em] uppercase text-steel mb-2">Size</div>
+              <div class="flex flex-wrap gap-2">
+                ${p.sizes.map(s => `
+                  <button onclick="selectedSize='${s}'; renderModalContent();" class="w-11 h-10 rounded font-display text-sm uppercase tracking-wider border transition-colors ${selectedSize === s ? 'bg-bone text-obsidian border-bone font-bold' : 'border-white/15 text-silver hover:border-white/40'}">
+                    ${s}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="mt-5 flex items-center gap-4">
+              <div class="text-[10px] tracking-[0.22em] uppercase text-steel">Qty</div>
+              <div class="flex items-center border border-white/15 rounded bg-obsidian">
+                <button onclick="if(selectedQty>1){selectedQty--; renderModalContent();}" class="w-8 h-8 text-bone hover:text-crimson">&minus;</button>
+                <span class="w-8 text-center text-sm">${selectedQty}</span>
+                <button onclick="selectedQty++; renderModalContent();" class="w-8 h-8 text-bone hover:text-crimson">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="addToCart()" class="w-full py-4 rounded-md bg-bone text-obsidian font-display text-sm font-bold uppercase tracking-[0.2em] hover:bg-crimson hover:text-white transition-colors">
+            Add To Bag — $${p.price * selectedQty}
+          </button>
+        </div>
+      `;
+    }
+
+    // ---------- Cart Logic ----------
+    function addToCart() {
+      const key = `${activeProduct.id}-${selectedSize}-${selectedColor}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += selectedQty;
+      } else {
+        cart.push({
+          key,
+          id: activeProduct.id,
+          name: activeProduct.name,
+          price: activeProduct.price,
+          size: selectedSize,
+          color: selectedColor,
+          qty: selectedQty
+        });
+      }
+      updateCartUI();
+      closeProductModal();
+      showToast(`${activeProduct.name} (${selectedSize}) added`);
+      openCart();
+    }
+
+    function updateCartQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.key !== key);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(key) {
+      cart = cart.filter(i => i.key !== key);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalItems;
+      badge.classList.toggle('hidden', totalItems === 0);
+
+      document.getElementById('cart-count-label').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('checkout-btn').disabled = cart.length === 0;
+      document.getElementById('checkout-confirmation').classList.add('hidden');
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="font-display text-xl uppercase tracking-widest text-steel">Your bag is empty</div>
+            <button onclick="closeCart(); navigateTo('shop');" class="mt-4 px-5 py-2.5 rounded border border-white/20 text-xs font-display uppercase tracking-[0.2em] text-bone hover:border-crimson">
+              Explore Drop 01
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-4 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <div class="font-display text-base font-bold uppercase tracking-wide text-bone truncate">${item.name}</div>
+            <div class="text-[11px] uppercase tracking-wider text-steel mt-0.5">${item.color} &bull; Size ${item.size}</div>
+            <div class="mt-3 flex items-center gap-3">
+              <div class="flex items-center border border-white/15 rounded bg-charcoal">
+                <button onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 text-bone hover:text-crimson">&minus;</button>
+                <span class="w-6 text-center text-xs">${item.qty}</span>
+                <button onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 text-bone hover:text-crimson">+</button>
+              </div>
+              <button onclick="removeCartItem('${item.key}')" class="text-[10px] uppercase tracking-widest text-steel hover:text-crimson">Remove</button>
+            </div>
+          </div>
+          <div class="font-display text-lg text-bone">$${item.price * item.qty}</div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() {
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) return;
+      document.getElementById('checkout-confirmation').classList.remove('hidden');
+      cart = [];
+      setTimeout(() => {
+        updateCartUI();
+        document.getElementById('checkout-confirmation').classList.remove('hidden');
+      }, 60);
+    }
+
+    // ---------- Forms & Toast ----------
+    function handleWaitlist(e) {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('waitlist-msg').classList.remove('hidden');
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('contact-success').classList.remove('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // ---------- Init ----------
+    renderProductGrid();
+    updateCartUI();
+  </script>
+</body>
+</html>
