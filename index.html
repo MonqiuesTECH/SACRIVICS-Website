@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SACRIVICS — No Sacrifice No Victory | Storefront Preview</title>
-  <!-- Google Fonts: Oswald (Condensed Headlines) & Inter (Clean Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -40,9 +38,7 @@
       overflow-x: hidden;
     }
 
-    .font-display {
-      font-family: 'Oswald', sans-serif;
-    }
+    .font-display { font-family: 'Oswald', sans-serif; }
 
     .hero-light-leak {
       background:
@@ -60,32 +56,29 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .page-enter {
-      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .page-enter { animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Brief 8-bit glitch entrance, then stays still */
     @keyframes wolfEightBitGlitch {
       0% {
         opacity: 0;
         filter: contrast(2.4) saturate(2) hue-rotate(90deg);
-        transform: translate(-6px, 2px) scale(0.96);
+        transform: translate(-4px, 2px) scale(0.96);
         clip-path: inset(12% 0 65% 0);
       }
       18% {
         opacity: 1;
-        filter: contrast(2.8) saturate(2.5) drop-shadow(4px 0 0 rgba(220, 38, 38, 0.85)) drop-shadow(-4px 0 0 rgba(243, 239, 230, 0.55));
-        transform: translate(6px, -3px) scale(1.03);
+        filter: contrast(2.8) saturate(2.5) drop-shadow(3px 0 0 rgba(220, 38, 38, 0.85)) drop-shadow(-3px 0 0 rgba(243, 239, 230, 0.55));
+        transform: translate(4px, -2px) scale(1.03);
         clip-path: inset(58% 0 14% 0);
       }
       36% {
-        filter: contrast(2.2) saturate(1.8) drop-shadow(-5px 0 0 rgba(220, 38, 38, 0.75));
-        transform: translate(-4px, 3px) scale(0.99);
+        filter: contrast(2.2) saturate(1.8) drop-shadow(-3px 0 0 rgba(220, 38, 38, 0.75));
+        transform: translate(-3px, 2px) scale(0.99);
         clip-path: inset(5% 0 42% 0);
       }
       55% {
         filter: contrast(1.8) drop-shadow(2px 0 0 rgba(220, 38, 38, 0.45));
-        transform: translate(3px, -1px) scale(1.01);
+        transform: translate(2px, -1px) scale(1.01);
         clip-path: inset(30% 0 22% 0);
       }
       75% {
@@ -113,22 +106,18 @@
 </head>
 <body class="bg-obsidian text-bone min-h-screen flex flex-col selection:bg-crimson selection:text-white">
 
-  <!-- Announcement Bar -->
   <div class="bg-charcoal border-b border-white/10 text-center py-2 px-4 text-[11px] tracking-[0.2em] uppercase text-silver">
     <span class="text-crimson font-semibold">DROP 01</span> &nbsp;&bull;&nbsp; NO SACRIFICE NO VICTORY &nbsp;&bull;&nbsp; <span class="hidden sm:inline">DREAM CHASER SET &bull; EST. 2026</span>
   </div>
 
-  <!-- Sticky Navbar -->
   <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Standalone Wolf Logo Button (no wordmark beside it) -->
       <button onclick="navigateTo('home')" class="flex items-center group focus:outline-none" aria-label="SACRIVICS Home">
-        <div class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-md overflow-hidden bg-obsidian border border-white/10 group-hover:border-crimson/60 transition-colors">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-md bg-obsidian border border-white/10 group-hover:border-crimson/60 transition-colors overflow-visible">
           <img src="SACRIVICS_Original_Wolf.png" alt="SACRIVICS Wolf Emblem" class="wolf-mark w-full h-full object-contain wolf-glitch-once" />
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
         <button data-nav="home" onclick="navigateTo('home')" class="nav-link font-display uppercase tracking-[0.2em] text-sm py-2 transition-colors text-bone border-b-2 border-crimson">Home</button>
         <button data-nav="shop" onclick="navigateTo('shop')" class="nav-link font-display uppercase tracking-[0.2em] text-sm py-2 transition-colors text-silver hover:text-bone border-b-2 border-transparent">Shop</button>
@@ -136,7 +125,6 @@
         <button data-nav="contact" onclick="navigateTo('contact')" class="nav-link font-display uppercase tracking-[0.2em] text-sm py-2 transition-colors text-silver hover:text-bone border-b-2 border-transparent">Contact</button>
       </nav>
 
-      <!-- Right Controls: Cart + Mobile Menu -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button onclick="openCart()" class="relative p-2.5 rounded-lg bg-charcoal hover:bg-graphite border border-white/10 transition-colors flex items-center gap-2" aria-label="Open Shopping Cart">
           <svg class="w-5 h-5 text-bone" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -157,25 +145,20 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-white/10 px-4 py-4 space-y-1">
       <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-bone bg-white/5">Home</button>
-      <button data-nav="shop" onclick="navigateTo('shop'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-silver hover:text-bone hover:bg-white/5">Shop (5 Pieces)</button>
+      <button data-nav="shop" onclick="navigateTo('shop'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-silver hover:text-bone hover:bg-white/5">Shop (6 Pieces)</button>
       <button data-nav="story" onclick="navigateTo('story'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-silver hover:text-bone hover:bg-white/5">Our Story</button>
       <button data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu();" class="mobile-nav-link block w-full text-left px-3 py-3 rounded-lg font-display uppercase tracking-[0.2em] text-base text-silver hover:text-bone hover:bg-white/5">Contact</button>
     </div>
   </header>
 
-  <!-- Main SPA View Container -->
   <main id="app-content" class="flex-1">
-
     <!-- ==================== PAGE 1: HOME ==================== -->
     <section id="page-home" class="page-view page-enter">
-      <!-- Nocturnal Campaign Hero -->
       <div class="relative min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden grain-overlay border-b border-white/10">
         <div class="absolute inset-0 hero-light-leak"></div>
 
-        <!-- Standalone Wolf Watermark with one-time 8-bit entrance -->
         <img
           src="SACRIVICS_Original_Wolf.png"
           alt=""
@@ -228,7 +211,6 @@
         </div>
       </div>
 
-      <!-- Featured Drop 01 Spotlight: Dream Chaser Hoodie & Joggers Set -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center bg-charcoal border border-white/10 rounded-2xl overflow-hidden">
           <div class="lg:col-span-6 relative bg-gradient-to-br from-[#171717] via-[#0F0F0F] to-obsidian p-8 sm:p-12 flex flex-col items-center justify-center min-h-[380px] sm:min-h-[480px] border-b lg:border-b-0 lg:border-r border-white/10">
@@ -267,14 +249,13 @@
                 Select Size &amp; Buy Set
               </button>
               <button onclick="navigateTo('shop')" class="px-7 py-3.5 rounded-md border border-white/20 text-bone font-display text-sm uppercase tracking-[0.2em] hover:border-bone transition-colors">
-                View All 5 Pieces
+                View All Lineup Items
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- After Dark Visual Direction Strip -->
       <div class="border-y border-white/10 bg-charcoal/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -307,7 +288,6 @@
         </div>
       </div>
 
-      <!-- Waitlist Capture Bar -->
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <div class="text-xs tracking-[0.28em] uppercase text-crimson font-semibold mb-3">First Access</div>
         <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-bone">Join The Drop List</h2>
@@ -328,10 +308,10 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 border-b border-white/10 gap-4">
           <div>
             <div class="text-xs tracking-[0.28em] uppercase text-crimson font-semibold mb-2">04 / Collection</div>
-            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-bone">Five-Piece Lineup</h1>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-bone">Lineup</h1>
           </div>
           <p class="text-sm text-silver max-w-md">
-            Drop 01 pairs the Dream Chaser Hoodie and Joggers as one set. Hybrid training pieces and the Wolf Hat complete the five-item lineup.
+            Drop 01 pairs the Dream Chaser Hoodie and Joggers as one set. Hybrid training pieces and the Wolf Hat complete the lineup.
           </p>
         </div>
 
@@ -390,9 +370,8 @@
           </div>
         </div>
 
-        <!-- Standalone Wolf Emblem Highlight -->
         <div class="mt-16 bg-gradient-to-br from-charcoal to-obsidian border border-white/10 rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-          <div class="w-28 h-28 shrink-0 rounded-xl overflow-hidden bg-obsidian border border-white/10 p-2">
+          <div class="w-28 h-28 shrink-0 rounded-xl bg-obsidian border border-white/10 p-2">
             <img src="SACRIVICS_Original_Wolf.png" alt="SACRIVICS Wolf Emblem" class="wolf-mark w-full h-full object-contain" />
           </div>
           <div>
@@ -476,14 +455,12 @@
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Minimal Footer -->
   <footer class="bg-charcoal border-t border-white/10 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded overflow-hidden bg-obsidian border border-white/10 p-0.5">
+        <div class="w-9 h-9 rounded bg-obsidian border border-white/10 p-0.5">
           <img src="SACRIVICS_Original_Wolf.png" alt="SACRIVICS Wolf" class="wolf-mark w-full h-full object-contain" />
         </div>
         <div>
@@ -505,7 +482,6 @@
     </div>
   </footer>
 
-  <!-- Product Detail Modal -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-charcoal border border-white/15 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-obsidian/80 border border-white/15 text-bone flex items-center justify-center hover:border-crimson hover:text-crimson transition-colors" aria-label="Close modal">
@@ -515,7 +491,6 @@
     </div>
   </div>
 
-  <!-- Shopping Cart Drawer -->
   <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden"></div>
   <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
@@ -542,79 +517,18 @@
     </div>
   </aside>
 
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-lg bg-bone text-obsidian font-display text-xs font-bold uppercase tracking-[0.2em] shadow-xl hidden">
     Added to bag
   </div>
 
   <script>
     const PRODUCTS = [
-      {
-        id: 'dream-chaser-set',
-        code: '01–02 / DROP 01 SET',
-        name: 'DREAM CHASER MATCHING SET',
-        subtitle: 'Hoodie + Joggers first release',
-        price: 190,
-        description: 'The opening release pairing the Dream Chaser Hoodie and Dream Chaser Joggers as one look—built to test waist proportion and sneaker drape.',
-        colors: ['Washed Black'],
-        sizes: ['S', 'M', 'L', 'XL'],
-        svgType: 'set'
-      },
-      {
-        id: 'dream-chaser-hoodie',
-        code: '01 / DROP 01',
-        name: 'DREAM CHASER HOODIE',
-        subtitle: 'Heavyweight dark hoodie',
-        price: 110,
-        description: 'Drop-shoulder heavyweight fleece hoodie featuring the standalone SACRIVICS wolf emblem and structured waist sit.',
-        colors: ['Washed Black', 'Obsidian Black'],
-        sizes: ['S', 'M', 'L', 'XL'],
-        svgType: 'hoodie'
-      },
-      {
-        id: 'dream-chaser-joggers',
-        code: '02 / DROP 01',
-        name: 'DREAM CHASER JOGGERS',
-        subtitle: 'Washed-black joggers',
-        price: 95,
-        description: 'Washed-black joggers with claw graphics, wolf emblem, and vertical Dream Chaser lettering—final design canvases in development.',
-        colors: ['Washed Black'],
-        sizes: ['S', 'M', 'L', 'XL'],
-        svgType: 'joggers'
-      },
-      {
-        id: 'hybrid-training-tee',
-        code: '03 / PLANNED FOR LATER',
-        name: 'SACRIVICS HYBRID TRAINING TEE',
-        subtitle: 'Training-to-street tee',
-        price: 54,
-        description: 'Designed to bring SACRIVICS into high-output sessions with breathable structure and minimal tonal branding.',
-        colors: ['Obsidian Black', 'Bone'],
-        sizes: ['S', 'M', 'L', 'XL'],
-        svgType: 'tee'
-      },
-      {
-        id: 'hybrid-training-shorts',
-        code: '04 / PLANNED FOR LATER',
-        name: 'SACRIVICS HYBRID TRAINING SHORTS',
-        subtitle: 'Performance training shorts',
-        price: 64,
-        description: 'Tailored athletic shorts built for conditioning blocks and seamless pairing with the Hybrid Training Tee.',
-        colors: ['Obsidian Black'],
-        sizes: ['S', 'M', 'L', 'XL'],
-        svgType: 'short'
-      },
-      {
-        id: 'wolf-hat',
-        code: '05 / PLANNED FOR LATER',
-        name: 'SACRIVICS WOLF HAT',
-        subtitle: 'Standalone emblem cap',
-        price: 40,
-        description: 'Everyday structured cap giving the SACRIVICS wolf emblem a place of its own across either set.',
-        colors: ['Obsidian Black'],
-        sizes: ['OS'],
-        svgType: 'cap'
-      }
+      { id: 'dream-chaser-set', code: '01–02 / DROP 01 SET', name: 'DREAM CHASER MATCHING SET', subtitle: 'Hoodie + Joggers first release', price: 190, description: 'The opening release pairing the Dream Chaser Hoodie and Dream Chaser Joggers as one look—built to test waist proportion and sneaker drape.', colors: ['Washed Black'], sizes: ['S', 'M', 'L', 'XL'], svgType: 'set' },
+      { id: 'dream-chaser-hoodie', code: '01 / DROP 01', name: 'DREAM CHASER HOODIE', subtitle: 'Heavyweight dark hoodie', price: 110, description: 'Drop-shoulder heavyweight fleece hoodie featuring the standalone SACRIVICS wolf emblem and structured waist sit.', colors: ['Washed Black', 'Obsidian Black'], sizes: ['S', 'M', 'L', 'XL'], svgType: 'hoodie' },
+      { id: 'dream-chaser-joggers', code: '02 / DROP 01', name: 'DREAM CHASER JOGGERS', subtitle: 'Washed-black joggers', price: 95, description: 'Washed-black joggers with claw graphics, wolf emblem, and vertical Dream Chaser lettering—final design canvases in development.', colors: ['Washed Black'], sizes: ['S', 'M', 'L', 'XL'], svgType: 'joggers' },
+      { id: 'hybrid-training-tee', code: '03 / PLANNED FOR LATER', name: 'SACRIVICS HYBRID TRAINING TEE', subtitle: 'Training-to-street tee', price: 54, description: 'Designed to bring SACRIVICS into high-output sessions with breathable structure and minimal tonal branding.', colors: ['Obsidian Black', 'Bone'], sizes: ['S', 'M', 'L', 'XL'], svgType: 'tee' },
+      { id: 'hybrid-training-shorts', code: '04 / PLANNED FOR LATER', name: 'SACRIVICS HYBRID TRAINING SHORTS', subtitle: 'Performance training shorts', price: 64, description: 'Tailored athletic shorts built for conditioning blocks and seamless pairing with the Hybrid Training Tee.', colors: ['Obsidian Black'], sizes: ['S', 'M', 'L', 'XL'], svgType: 'short' },
+      { id: 'wolf-hat', code: '05 / PLANNED FOR LATER', name: 'SACRIVICS WOLF HAT', subtitle: 'Standalone emblem cap', price: 40, description: 'Everyday structured cap giving the SACRIVICS wolf emblem a place of its own across either set.', colors: ['Obsidian Black'], sizes: ['OS'], svgType: 'cap' }
     ];
 
     function getGarmentSVG(type, colorVariant = 'Obsidian Black') {
@@ -623,48 +537,12 @@
       const stroke = isBone ? '#B8B0A0' : '#3F3F46';
       const ink = isBone ? '#141414' : '#F3EFE6';
 
-      if (type === 'set') {
-        return `<div class="grid grid-cols-2 gap-2 items-center w-52 mx-auto">${getGarmentSVG('hoodie', colorVariant)}${getGarmentSVG('joggers', colorVariant)}</div>`;
-      }
-      if (type === 'joggers') {
-        return `<svg viewBox="0 0 240 280" class="w-36 h-auto mx-auto" fill="none">
-          <rect x="64" y="18" width="112" height="18" rx="5" fill="#1E1E1E" stroke="${stroke}" stroke-width="2"/>
-          <path d="M64 36 L176 36 L196 248 L146 248 L120 116 L94 248 L44 248 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
-          <rect x="44" y="246" width="50" height="14" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="1.8"/>
-          <rect x="146" y="246" width="50" height="14" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="1.8"/>
-          <path d="M70 86 L98 104 M66 98 L92 114" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M170 86 L142 104 M174 98 L148 114" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>
-          <text x="168" y="165" fill="${ink}" font-family="Oswald" font-size="11" letter-spacing="2.5" transform="rotate(90 168 165)" text-anchor="middle">DREAM CHASER</text>
-          <circle cx="80" cy="172" r="2.2" fill="#DC2626"/>
-        </svg>`;
-      }
-      if (type === 'hoodie') {
-        return `<svg viewBox="0 0 240 260" class="w-36 h-auto mx-auto" fill="none">
-          <path d="M84 44 C84 18 156 18 156 44 L196 66 L218 158 L184 166 L172 102 L172 224 L68 224 L68 102 L56 166 L22 158 L44 66 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M90 44 C105 64 135 64 150 44" stroke="${stroke}" stroke-width="2"/>
-          <rect x="88" y="156" width="64" height="34" rx="4" stroke="${stroke}" stroke-width="1.8" opacity="0.7"/>
-          <circle cx="120" cy="108" r="4" fill="#DC2626" opacity="0.85"/>
-        </svg>`;
-      }
-      if (type === 'tee') {
-        return `<svg viewBox="0 0 240 240" class="w-40 h-auto mx-auto" fill="none">
-          <path d="M78 36 L162 36 L212 72 L188 110 L166 96 L166 208 L74 208 L74 96 L52 110 L28 72 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-          <text x="120" y="110" fill="${ink}" font-family="Oswald" font-size="12" letter-spacing="3.5" text-anchor="middle">SACRIVICS</text>
-          <line x1="108" y1="124" x2="132" y2="124" stroke="#DC2626" stroke-width="2"/>
-        </svg>`;
-      }
-      if (type === 'short') {
-        return `<svg viewBox="0 0 240 220" class="w-40 h-auto mx-auto" fill="none">
-          <rect x="60" y="42" width="120" height="20" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="2"/>
-          <path d="M60 62 L180 62 L194 176 L132 176 L120 124 L108 176 L46 176 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>
-          <line x1="158" y1="158" x2="176" y2="158" stroke="#DC2626" stroke-width="2.5"/>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 240 200" class="w-40 h-auto mx-auto" fill="none">
-        <path d="M52 126 C52 72 188 72 188 126 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
-        <path d="M52 126 C52 140 128 144 198 134 C208 132 214 146 190 150 C140 158 76 150 52 132 Z" fill="#1A1A1A" stroke="${stroke}" stroke-width="2"/>
-        <circle cx="120" cy="104" r="5" fill="#DC2626"/>
-      </svg>`;
+      if (type === 'set') return `<div class="grid grid-cols-2 gap-2 items-center w-52 mx-auto">${getGarmentSVG('hoodie', colorVariant)}${getGarmentSVG('joggers', colorVariant)}</div>`;
+      if (type === 'joggers') return `<svg viewBox="0 0 240 280" class="w-36 h-auto mx-auto" fill="none"><rect x="64" y="18" width="112" height="18" rx="5" fill="#1E1E1E" stroke="${stroke}" stroke-width="2"/><path d="M64 36 L176 36 L196 248 L146 248 L120 116 L94 248 L44 248 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="44" y="246" width="50" height="14" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="1.8"/><rect x="146" y="246" width="50" height="14" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="1.8"/><path d="M70 86 L98 104 M66 98 L92 114" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M170 86 L142 104 M174 98 L148 114" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/><text x="168" y="165" fill="${ink}" font-family="Oswald" font-size="11" letter-spacing="2.5" transform="rotate(90 168 165)" text-anchor="middle">DREAM CHASER</text><circle cx="80" cy="172" r="2.2" fill="#DC2626"/></svg>`;
+      if (type === 'hoodie') return `<svg viewBox="0 0 240 260" class="w-36 h-auto mx-auto" fill="none"><path d="M84 44 C84 18 156 18 156 44 L196 66 L218 158 L184 166 L172 102 L172 224 L68 224 L68 102 L56 166 L22 158 L44 66 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/><path d="M90 44 C105 64 135 64 150 44" stroke="${stroke}" stroke-width="2"/><rect x="88" y="156" width="64" height="34" rx="4" stroke="${stroke}" stroke-width="1.8" opacity="0.7"/><circle cx="120" cy="108" r="4" fill="#DC2626" opacity="0.85"/></svg>`;
+      if (type === 'tee') return `<svg viewBox="0 0 240 240" class="w-40 h-auto mx-auto" fill="none"><path d="M78 36 L162 36 L212 72 L188 110 L166 96 L166 208 L74 208 L74 96 L52 110 L28 72 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/><text x="120" y="110" fill="${ink}" font-family="Oswald" font-size="12" letter-spacing="3.5" text-anchor="middle">SACRIVICS</text><line x1="108" y1="124" x2="132" y2="124" stroke="#DC2626" stroke-width="2"/></svg>`;
+      if (type === 'short') return `<svg viewBox="0 0 240 220" class="w-40 h-auto mx-auto" fill="none"><rect x="60" y="42" width="120" height="20" rx="4" fill="#1E1E1E" stroke="${stroke}" stroke-width="2"/><path d="M60 62 L180 62 L194 176 L132 176 L120 124 L108 176 L46 176 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/><line x1="158" y1="158" x2="176" y2="158" stroke="#DC2626" stroke-width="2.5"/></svg>`;
+      return `<svg viewBox="0 0 240 200" class="w-40 h-auto mx-auto" fill="none"><path d="M52 126 C52 72 188 72 188 126 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/><path d="M52 126 C52 140 128 144 198 134 C208 132 214 146 190 150 C140 158 76 150 52 132 Z" fill="#1A1A1A" stroke="${stroke}" stroke-width="2"/><circle cx="120" cy="104" r="5" fill="#DC2626"/></svg>`;
     }
 
     let cart = [];
@@ -672,6 +550,7 @@
     let selectedSize = 'L';
     let selectedColor = '';
     let selectedQty = 1;
+    let checkoutConfirmed = false;
 
     function triggerWolfGlitch(container = document) {
       container.querySelectorAll('.wolf-mark').forEach(img => {
@@ -765,6 +644,16 @@
       document.body.style.overflow = '';
     }
 
+    function setModalColor(idx) {
+      selectedColor = activeProduct.colors[idx];
+      renderModalContent();
+    }
+
+    function setModalSize(idx) {
+      selectedSize = activeProduct.sizes[idx];
+      renderModalContent();
+    }
+
     function renderModalContent() {
       const p = activeProduct;
       document.getElementById('modal-body').innerHTML = `
@@ -780,16 +669,16 @@
             <div class="mt-5">
               <div class="text-[10px] tracking-[0.22em] uppercase text-steel mb-2">Color: <span class="text-bone">${selectedColor}</span></div>
               <div class="flex flex-wrap gap-2">
-                ${p.colors.map(c => `
-                  <button onclick="selectedColor='${c}'; renderModalContent();" class="px-3 py-1.5 rounded text-xs uppercase tracking-wider border transition-colors ${selectedColor === c ? 'border-crimson bg-crimson/15 text-bone' : 'border-white/15 text-silver hover:border-white/40'}">${c}</button>
+                ${p.colors.map((c, idx) => `
+                  <button onclick="setModalColor(${idx})" class="px-3 py-1.5 rounded text-xs uppercase tracking-wider border transition-colors ${selectedColor === c ? 'border-crimson bg-crimson/15 text-bone' : 'border-white/15 text-silver hover:border-white/40'}">${c}</button>
                 `).join('')}
               </div>
             </div>
             <div class="mt-5">
               <div class="text-[10px] tracking-[0.22em] uppercase text-steel mb-2">Size</div>
               <div class="flex flex-wrap gap-2">
-                ${p.sizes.map(s => `
-                  <button onclick="selectedSize='${s}'; renderModalContent();" class="w-11 h-10 rounded font-display text-sm uppercase tracking-wider border transition-colors ${selectedSize === s ? 'bg-bone text-obsidian border-bone font-bold' : 'border-white/15 text-silver hover:border-white/40'}">${s}</button>
+                ${p.sizes.map((s, idx) => `
+                  <button onclick="setModalSize(${idx})" class="w-11 h-10 rounded font-display text-sm uppercase tracking-wider border transition-colors ${selectedSize === s ? 'bg-bone text-obsidian border-bone font-bold' : 'border-white/15 text-silver hover:border-white/40'}">${s}</button>
                 `).join('')}
               </div>
             </div>
@@ -810,6 +699,7 @@
     }
 
     function addToCart() {
+      checkoutConfirmed = false;
       const key = `${activeProduct.id}-${selectedSize}-${selectedColor}`;
       const existing = cart.find(item => item.key === key);
       if (existing) existing.qty += selectedQty;
@@ -821,6 +711,7 @@
     }
 
     function updateCartQty(key, delta) {
+      checkoutConfirmed = false;
       const item = cart.find(i => i.key === key);
       if (!item) return;
       item.qty += delta;
@@ -829,6 +720,7 @@
     }
 
     function removeCartItem(key) {
+      checkoutConfirmed = false;
       cart = cart.filter(i => i.key !== key);
       updateCartUI();
     }
@@ -842,7 +734,7 @@
       document.getElementById('cart-count-label').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
       document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
       document.getElementById('checkout-btn').disabled = cart.length === 0;
-      document.getElementById('checkout-confirmation').classList.add('hidden');
+      document.getElementById('checkout-confirmation').classList.toggle('hidden', !checkoutConfirmed);
 
       const container = document.getElementById('cart-items');
       if (cart.length === 0) {
@@ -882,12 +774,9 @@
 
     function handleCheckout() {
       if (cart.length === 0) return;
-      document.getElementById('checkout-confirmation').classList.remove('hidden');
       cart = [];
-      setTimeout(() => {
-        updateCartUI();
-        document.getElementById('checkout-confirmation').classList.remove('hidden');
-      }, 60);
+      checkoutConfirmed = true;
+      updateCartUI();
     }
 
     function handleWaitlist(e) {
